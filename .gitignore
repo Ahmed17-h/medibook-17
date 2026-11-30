@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+*.class
+target/
+build/
+.idea/
+.vscode/
+nbproject/private/
+.DS_Store
+*.zip
