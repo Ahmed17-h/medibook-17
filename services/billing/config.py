@@ -1,5 +1,5 @@
 # ===== Team parameters (set T to your team number when you receive it) =====
-T = 1                                   # TODO: change to your team number
+T = 17# TODO: change to your team number
 CLINIC_NAME = f"MediBook-{T}"
 BOOKING_FEE = 20 + T                    # EGP, never covered by insurance
 LOYALTY_THRESHOLD = 3 + (T % 3)         # completed visits
