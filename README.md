@@ -5,12 +5,12 @@ IS434 Service-Oriented Architecture, Clinic Appointment System.
 ## Team
 | Name | ID | Owns |
 |------|----|------|
-|      |    | Doctor & Schedule (5002) |
-|      |    | Patient (5004) |
-|      |    | Billing (5003) |
-|      |    | Appointment (5001) |
-|      |    | Notification (5005) |
-|      |    | JSP web app (8080) |
+|    Ahmed Mohamed  |    | Doctor & Schedule (5002) |
+|  Ibrahim    |    | Patient (5004) |
+|  Mahmoud Ali    |    | Billing (5003) |
+|   Abdulrahman   |    | Appointment (5001) |
+|  Mahmoud Ahmed    |    | Notification (5005) |
+| Ahmed Mahmoud    |    | JSP web app (8080) |
 
 Team number **T = ?**  (booking fee = 20+T, loyalty threshold = 3+(T mod 3))
 
