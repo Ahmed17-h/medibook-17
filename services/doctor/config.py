@@ -1,28 +1,21 @@
-# ===== Team parameters (set T to your team number when you receive it) =====
-T = 17                                   # TODO: change to your team number
-CLINIC_NAME = f"MediBook-{T}"
-BOOKING_FEE = 20 + T                    # EGP, never covered by insurance
-LOYALTY_THRESHOLD = 3 + (T % 3)         # completed visits
-LOYALTY_DISCOUNT_PERCENT = 10
+import os
 
-# ===== This service =====
-SERVICE_NAME = "doctor"
-PORT = 5002
+TEAM_ID = 17
+CLINIC_NAME = "MediBook-17"
+BOOKING_FEE = 37
+LOYALTY_THRESHOLD = 5
+SERVICE_PORT = 5002
 
-# ===== Database =====
+APPOINTMENT_SERVICE_URL = os.getenv('APPOINTMENT_SERVICE_URL', 'http://127.0.0.1:5001')
+DOCTOR_SERVICE_URL = os.getenv('DOCTOR_SERVICE_URL', 'http://127.0.0.1:5002')
+BILLING_SERVICE_URL = os.getenv('BILLING_SERVICE_URL', 'http://127.0.0.1:5003')
+PATIENT_SERVICE_URL = os.getenv('PATIENT_SERVICE_URL', 'http://127.0.0.1:5004')
+NOTIFICATION_SERVICE_URL = os.getenv('NOTIFICATION_SERVICE_URL', 'http://127.0.0.1:5005')
+
 DB_CONFIG = {
-    "host": "localhost",
-    "port": 3306,
-    "user": "clinic_user",
-    "password": "choose_a_password",    # TODO: same password as database/schema.sql
-    "database": "clinic_system",
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'port': int(os.getenv('DB_PORT', 3306)),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', ''),
+    'database': os.getenv('DB_NAME', 'clinic_system')
 }
-
-# ===== Other services (never hard-code these elsewhere) =====
-APPOINTMENT_URL  = "http://localhost:5001"
-DOCTOR_URL       = "http://localhost:5002"
-BILLING_URL      = "http://localhost:5003"
-PATIENT_URL      = "http://localhost:5004"
-NOTIFICATION_URL = "http://localhost:5005"
-
-REQUEST_TIMEOUT = 3                     # seconds, ground rule 5
