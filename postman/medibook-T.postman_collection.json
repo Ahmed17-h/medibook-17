@@ -1,7 +1,265 @@
 {
   "info": {
-    "name": "MediBook-17",
+    "name": "MediBook-17 Phase 1 Collection",
+    "description": "Complete Phase 1 (Foundations) API test suite for MediBook-17 (Team T=17) covering all 5 services, happy paths, and error cases (400, 401, 404, 409, 503).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "item": []
+  "item": [
+    {
+      "name": "1. Health Checks",
+      "item": [
+        {
+          "name": "Appointment - Health (5001)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Service UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5001/health", "protocol": "http", "host": ["localhost"], "port": "5001", "path": ["health"]}}
+        },
+        {
+          "name": "Doctor - Health (5002)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Service UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/health", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["health"]}}
+        },
+        {
+          "name": "Billing - Health (5003)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Service UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5003/health", "protocol": "http", "host": ["localhost"], "port": "5003", "path": ["health"]}}
+        },
+        {
+          "name": "Patient - Health (5004)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Service UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5004/health", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["health"]}}
+        },
+        {
+          "name": "Notification - Health (5005)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Service UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5005/health", "protocol": "http", "host": ["localhost"], "port": "5005", "path": ["health"]}}
+        }
+      ]
+    },
+    {
+      "name": "2. Billing Service (5003)",
+      "item": [
+        {
+          "name": "Get Plan BASIC (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Plan code BASIC', () => pm.expect(pm.response.json().plan_code).to.eql('BASIC'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5003/api/billing/plans/BASIC", "protocol": "http", "host": ["localhost"], "port": "5003", "path": ["api", "billing", "plans", "BASIC"]}}
+        },
+        {
+          "name": "Get Plan GOLD (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Plan code GOLD', () => pm.expect(pm.response.json().plan_code).to.eql('GOLD'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5003/api/billing/plans/GOLD", "protocol": "http", "host": ["localhost"], "port": "5003", "path": ["api", "billing", "plans", "GOLD"]}}
+        },
+        {
+          "name": "Get Plan STAFF (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Plan code STAFF', () => pm.expect(pm.response.json().plan_code).to.eql('STAFF'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5003/api/billing/plans/STAFF", "protocol": "http", "host": ["localhost"], "port": "5003", "path": ["api", "billing", "plans", "STAFF"]}}
+        },
+        {
+          "name": "Get Non-Existent Plan (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('Unified error NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5003/api/billing/plans/INVALID_PLAN", "protocol": "http", "host": ["localhost"], "port": "5003", "path": ["api", "billing", "plans", "INVALID_PLAN"]}}
+        }
+      ]
+    },
+    {
+      "name": "3. Doctor & Schedule Service (5002)",
+      "item": [
+        {
+          "name": "List All Doctors (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Returns array', () => pm.expect(pm.response.json()).to.be.an('array'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors"]}}
+        },
+        {
+          "name": "Filter Doctors by Specialty (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors?specialty=Cardiology", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors"], "query": [{"key": "specialty", "value": "Cardiology"}]}}
+        },
+        {
+          "name": "Get Doctor 1 (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors/1", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors", "1"]}}
+        },
+        {
+          "name": "Get Non-Existent Doctor (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('Unified error NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors/999", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors", "999"]}}
+        },
+        {
+          "name": "List Doctor 1 Available Slots (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors/1/slots", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors", "1", "slots"]}}
+        },
+        {
+          "name": "List Doctor 1 Slots by Date (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors/1/slots?date=2026-12-27", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors", "1", "slots"], "query": [{"key": "date", "value": "2026-12-27"}]}}
+        },
+        {
+          "name": "List Doctor 1 Slots with Invalid Date (400 VALIDATION_ERROR)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 400', () => pm.response.to.have.status(400));", "pm.test('Unified error VALIDATION_ERROR', () => pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors/1/slots?date=invalid", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors", "1", "slots"], "query": [{"key": "date", "value": "invalid"}]}}
+        },
+        {
+          "name": "List Slots for Non-Existent Doctor (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('Unified error NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/doctors/999/slots", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "doctors", "999", "slots"]}}
+        },
+        {
+          "name": "Get Slot 1 (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/slots/1", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "1"]}}
+        },
+        {
+          "name": "Get Non-Existent Slot (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('Unified error NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5002/api/slots/999", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "999"]}}
+        },
+        {
+          "name": "Reserve Slot 1 (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5002/api/slots/1/reserve", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "1", "reserve"]}}
+        },
+        {
+          "name": "Reserve Slot 1 Again (409 SLOT_NOT_AVAILABLE)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));", "pm.test('SLOT_NOT_AVAILABLE', () => pm.expect(pm.response.json().error.code).to.eql('SLOT_NOT_AVAILABLE'));"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5002/api/slots/1/reserve", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "1", "reserve"]}}
+        },
+        {
+          "name": "Reserve Non-Existent Slot (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5002/api/slots/999/reserve", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "999", "reserve"]}}
+        },
+        {
+          "name": "Release Slot 1 (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5002/api/slots/1/release", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "1", "release"]}}
+        },
+        {
+          "name": "Release Slot 1 Again (409 INVALID_STATUS)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));", "pm.test('INVALID_STATUS', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_STATUS'));"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5002/api/slots/1/release", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "1", "release"]}}
+        },
+        {
+          "name": "Release Non-Existent Slot (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5002/api/slots/999/release", "protocol": "http", "host": ["localhost"], "port": "5002", "path": ["api", "slots", "999", "release"]}}
+        }
+      ]
+    },
+    {
+      "name": "4. Patient Service (5004)",
+      "item": [
+        {
+          "name": "Register Patient with BASIC Plan (201)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 201', () => pm.response.to.have.status(201));", "pm.test('No password_hash leaked', () => pm.expect(pm.response.json()).to.not.have.property('password_hash'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Ali Hassan\",\n  \"email\": \"ali.basic@example.com\",\n  \"phone\": \"01012345678\",\n  \"password\": \"secret123\",\n  \"insurance_plan_code\": \"BASIC\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/register", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "register"]}
+          }
+        },
+        {
+          "name": "Register Patient with GOLD Plan (201)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 201', () => pm.response.to.have.status(201));", "pm.test('No password_hash leaked', () => pm.expect(pm.response.json()).to.not.have.property('password_hash'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Sara Ahmed\",\n  \"email\": \"sara@example.com\",\n  \"phone\": \"01098765432\",\n  \"password\": \"secret123\",\n  \"insurance_plan_code\": \"GOLD\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/register", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "register"]}
+          }
+        },
+        {
+          "name": "Register Patient Without Insurance (201)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 201', () => pm.response.to.have.status(201));", "pm.test('No password_hash leaked', () => pm.expect(pm.response.json()).to.not.have.property('password_hash'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Nour Adel\",\n  \"email\": \"nour.none@example.com\",\n  \"phone\": \"01122334455\",\n  \"password\": \"secret123\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/register", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "register"]}
+          }
+        },
+        {
+          "name": "Register - Validation Error (400 VALIDATION_ERROR)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 400', () => pm.response.to.have.status(400));", "pm.test('VALIDATION_ERROR', () => pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"   \",\n  \"email\": \"invalid-email\",\n  \"phone\": \"02123\",\n  \"password\": \"123\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/register", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "register"]}
+          }
+        },
+        {
+          "name": "Register - Invalid Insurance Plan (400 VALIDATION_ERROR)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 400', () => pm.response.to.have.status(400));", "pm.test('VALIDATION_ERROR', () => pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Test Plan\",\n  \"email\": \"badplan@example.com\",\n  \"phone\": \"01234567890\",\n  \"password\": \"secret123\",\n  \"insurance_plan_code\": \"NONEXISTENT\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/register", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "register"]}
+          }
+        },
+        {
+          "name": "Register - Duplicate Email (409 EMAIL_EXISTS)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));", "pm.test('EMAIL_EXISTS', () => pm.expect(pm.response.json().error.code).to.eql('EMAIL_EXISTS'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Sara Duplicate\",\n  \"email\": \"sara@example.com\",\n  \"phone\": \"01098765432\",\n  \"password\": \"secret123\",\n  \"insurance_plan_code\": \"GOLD\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/register", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "register"]}
+          }
+        },
+        {
+          "name": "Login - Valid Credentials (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('No password_hash leaked', () => pm.expect(pm.response.json()).to.not.have.property('password_hash'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"sara@example.com\",\n  \"password\": \"secret123\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/login", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "login"]}
+          }
+        },
+        {
+          "name": "Login - Invalid Credentials (401 INVALID_CREDENTIALS)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 401', () => pm.response.to.have.status(401));", "pm.test('INVALID_CREDENTIALS', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_CREDENTIALS'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"sara@example.com\",\n  \"password\": \"wrongpassword\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/login", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "login"]}
+          }
+        },
+        {
+          "name": "Get Patient 1 (200 - No password_hash)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('No password_hash leaked', () => pm.expect(pm.response.json()).to.not.have.property('password_hash'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5004/api/patients/1", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "1"]}}
+        },
+        {
+          "name": "Get Non-Existent Patient (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "GET", "url": {"raw": "http://localhost:5004/api/patients/999", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "999"]}}
+        },
+        {
+          "name": "Increment Patient 1 Visits (200)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Returns updated completed_visits', () => { const json = pm.response.json(); pm.expect(json).to.have.property('completed_visits'); pm.expect(json.completed_visits).to.be.a('number'); });"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5004/api/patients/1/visits", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "1", "visits"]}}
+        },
+        {
+          "name": "Increment Non-Existent Patient Visits (404 NOT_FOUND)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"]}}],
+          "request": {"method": "PUT", "url": {"raw": "http://localhost:5004/api/patients/999/visits", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "999", "visits"]}}
+        },
+        {
+          "name": "Register - Billing Down (503 SERVICE_UNAVAILABLE)",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Status is 503 when Billing (5003) is stopped', () => pm.response.to.have.status(503));", "pm.test('SERVICE_UNAVAILABLE', () => pm.expect(pm.response.json().error.code).to.eql('SERVICE_UNAVAILABLE'));"]}}],
+          "request": {
+            "method": "POST",
+            "description": "Stop Billing Service (port 5003) before running this request to verify timeout=3 and 503 SERVICE_UNAVAILABLE handling.",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"Outage Test\",\n  \"email\": \"outage@example.com\",\n  \"phone\": \"01555667788\",\n  \"password\": \"secret123\",\n  \"insurance_plan_code\": \"BASIC\"\n}"},
+            "url": {"raw": "http://localhost:5004/api/patients/register", "protocol": "http", "host": ["localhost"], "port": "5004", "path": ["api", "patients", "register"]}
+          }
+        }
+      ]
+    }
+  ]
 }
