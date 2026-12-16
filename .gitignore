@@ -1,13 +1,23 @@
+# Python
 __pycache__/
 *.pyc
-venv/
+*.pyo
+*.pyd
 .venv/
+venv/
+env/
 .env
+
+# Java / Tomcat build artifacts
 *.class
-target/
-build/
+
+# IDEs & Editors
 .idea/
 .vscode/
-nbproject/private/
+.settings/
 .DS_Store
+
+# Archives & Logs
 *.zip
+*.log
+*.tmp
