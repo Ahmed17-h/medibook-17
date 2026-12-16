@@ -137,20 +137,17 @@ def get_slots(doctor_id):
         if not cursor.fetchone():
             return error_response("NOT_FOUND", f"Doctor {doctor_id} not found", 404)
 
+        query = (
+            "SELECT slot_id, doctor_id, slot_date, start_time, status "
+            "FROM slots WHERE doctor_id = %s AND status = 'AVAILABLE'"
+        )
+        params = [doctor_id]
         if date_param:
-            cursor.execute(
-                "SELECT slot_id, doctor_id, slot_date, start_time, status "
-                "FROM slots WHERE doctor_id = %s AND status = 'AVAILABLE' AND slot_date = %s "
-                "ORDER BY slot_date ASC, start_time ASC",
-                (doctor_id, date_param)
-            )
-        else:
-            cursor.execute(
-                "SELECT slot_id, doctor_id, slot_date, start_time, status "
-                "FROM slots WHERE doctor_id = %s AND status = 'AVAILABLE' "
-                "ORDER BY slot_date ASC, start_time ASC",
-                (doctor_id,)
-            )
+            query += " AND slot_date = %s"
+            params.append(date_param)
+        query += " ORDER BY slot_date ASC, start_time ASC"
+
+        cursor.execute(query, params)
         slots = [serialize_slot(slot) for slot in cursor.fetchall()]
         return jsonify(slots), 200
     except mysql.connector.Error as err:
